@@ -1,6 +1,7 @@
 amneziawg-dkms
 amneziawg-tools
 bibata-cursor-theme
+buuf-icon-theme
 chroma-visualizer-git
 cmatrix-git
 downgrade
@@ -13,6 +14,7 @@ mpv-thumbfast-git
 nordic-bluish-accent-theme
 nordic-darker-theme
 nordic-theme
+otf-nordwand-mono
 pine64-rkdeveloptool-git
 pixora-icons-git
 python-pyamlboot-git

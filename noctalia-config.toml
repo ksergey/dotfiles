@@ -1,5 +1,5 @@
 [bar.default]
-background_opacity = 0.39999999105930328
+background_opacity = 0.79999998211860657
 border_width = 1.0
 capsule_thickness = 0.99999998137354851
 center = [ "audio_visualizer" ]
@@ -144,6 +144,7 @@ panel_anchor_bar = "default"
     categories = false
     compact = true
     fetch_exchange_rates = false
+    layout = "simple"
 
     [shell.panel]
     polkit_placement = "attached"
@@ -153,10 +154,10 @@ panel_anchor_bar = "default"
 enabled = false
 
 [theme]
-builtin = "Ayu"
-community_palette = "Catppuccin Frappe Sapphire"
+builtin = "Rosé Pine"
+community_palette = "Rose Pine Alt"
 mode = "dark"
-source = "builtin"
+source = "community"
 wallpaper_scheme = "m3-content"
 
     [theme.templates]
@@ -167,13 +168,13 @@ wallpaper_scheme = "m3-content"
 directory = "/home/ksergey/Pictures/Wallpapers"
 
     [wallpaper.default]
-    path = "/home/ksergey/Pictures/Wallpapers/ytbvy9r8gjsh1.png"
+    path = "/home/ksergey/Pictures/Wallpapers/artwork-digital-art-landscape-river-wallpaper-34bcf418eda962a9c4e374a9392182dd.jpg"
 
     [wallpaper.last]
-    path = "/home/ksergey/Pictures/Wallpapers/ytbvy9r8gjsh1.png"
+    path = "/home/ksergey/Pictures/Wallpapers/artwork-digital-art-landscape-river-wallpaper-34bcf418eda962a9c4e374a9392182dd.jpg"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/ksergey/Pictures/Wallpapers/ytbvy9r8gjsh1.png"
+    path = "/home/ksergey/Pictures/Wallpapers/artwork-digital-art-landscape-river-wallpaper-34bcf418eda962a9c4e374a9392182dd.jpg"
 
 [widget.audio_visualizer]
 color_2 = "error"
