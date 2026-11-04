@@ -74,7 +74,7 @@ widget_order = [ "lockscreen-login-box@eDP-1" ]
     type = "login_box"
 
         [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
-        background_color = "surface_variant"
+        background_color = "surface_container"
         background_opacity = 0.88
         background_radius = 12.0
         center_password_text = false
@@ -116,13 +116,12 @@ video_source = "focused"
 
 [plugins]
 enabled = [
-    "ksergey/awg-status",
     "fel/ocr",
     "noctalia/screen_recorder",
     "blackbartblues/audio-switcher",
     "aristides/udiskie",
-    "mdj2812/mihomo-control",
-    "inndie/nape_pro_status"
+    "inndie/nape_pro_status",
+    "mdj2812/mihomo-control"
 ]
 
     [[plugins.source]]
@@ -137,7 +136,7 @@ enabled = [
 
 [shell]
 date_format = "%A, %F"
-font_family = "HarmonyOS Sans"
+font_family = "Nimbus Sans"
 panel_anchor_bar = "default"
 
     [shell.launcher]
@@ -154,26 +153,29 @@ panel_anchor_bar = "default"
 enabled = false
 
 [theme]
-builtin = "Rosé Pine"
-community_palette = "Rose Pine Alt"
+builtin = "Catppuccin"
+community_palette = "Paradise"
 mode = "dark"
-source = "community"
+source = "builtin"
 wallpaper_scheme = "m3-content"
 
     [theme.templates]
     builtin_ids = [ "cava", "foot", "gtk3", "gtk4", "mango" ]
-    community_ids = [ "pywalfox-beta4" ]
+    community_ids = [ "pywalfox-beta4", "yazi" ]
 
 [wallpaper]
 directory = "/home/ksergey/Pictures/Wallpapers"
 
     [wallpaper.default]
-    path = "/home/ksergey/Pictures/Wallpapers/artwork-digital-art-landscape-river-wallpaper-34bcf418eda962a9c4e374a9392182dd.jpg"
+    path = "/home/ksergey/Pictures/Wallpapers/wallhaven-q66mqq.jpg"
 
     [wallpaper.last]
-    path = "/home/ksergey/Pictures/Wallpapers/artwork-digital-art-landscape-river-wallpaper-34bcf418eda962a9c4e374a9392182dd.jpg"
+    path = "/home/ksergey/Pictures/Wallpapers/wallhaven-q66mqq.jpg"
 
     [wallpaper.monitors.eDP-1]
+    path = "/home/ksergey/Pictures/Wallpapers/wallhaven-q66mqq.jpg"
+
+    [[wallpaper.favorite]]
     path = "/home/ksergey/Pictures/Wallpapers/artwork-digital-art-landscape-river-wallpaper-34bcf418eda962a9c4e374a9392182dd.jpg"
 
 [widget.audio_visualizer]

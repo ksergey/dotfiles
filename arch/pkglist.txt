@@ -192,6 +192,7 @@ xdg-desktop-portal
 xdg-desktop-portal-gtk
 xdg-desktop-portal-wlr
 xwayland-satellite
+yazi
 yt-dlp
 yt-dlp-ejs
 zathura

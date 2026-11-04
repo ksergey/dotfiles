@@ -6,7 +6,6 @@ chroma-visualizer-git
 cmatrix-git
 downgrade
 dracula-gtk-theme
-elio
 etcher-bin
 gnu-netcat
 mihomo
@@ -16,7 +15,6 @@ nordic-darker-theme
 nordic-theme
 otf-nordwand-mono
 pine64-rkdeveloptool-git
-pixora-icons-git
 python-pyamlboot-git
 ttf-harmonyos-sans
 winbox
