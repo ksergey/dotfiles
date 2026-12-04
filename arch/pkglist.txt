@@ -32,7 +32,6 @@ efibootmgr
 esptool
 ethtool
 exfatprogs
-f3d
 fastfetch
 fd
 ffmpegthumbnailer
@@ -116,6 +115,7 @@ orchis-theme
 otf-font-awesome
 parallel
 perf
+perl-image-exiftool
 pipewire
 pipewire-alsa
 pipewire-pulse

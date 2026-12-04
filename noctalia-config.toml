@@ -1,16 +1,16 @@
+[audio]
+colorize_icons = true
+
 [bar.default]
-background_opacity = 0.79999998211860657
-border_width = 1.0
-capsule_thickness = 0.99999998137354851
+capsule_thickness = 0.9999999813735485
 center = [ "audio_visualizer" ]
 contact_shadow = false
-end = [ "bar", "widget_2", "status", "widget", "bluetooth", "network", "battery", "clock" ]
+end = [ "bar", "widget_2", "status", "widget", "bluetooth", "network", "battery", "volume", "clock" ]
 font_weight = 400
 hover_highlight = false
-margin_edge = 8
-margin_ends = 8
+margin_ends = 0
 padding = 8
-radius = 8
+radius = 0
 shadow = false
 start = [ "recorder", "ocr", "clipboard", "workspaces" ]
 thickness = 24
@@ -29,6 +29,7 @@ widget_order = []
     [desktop_widgets.widget]
 
 [dock]
+background_opacity = 0.9999999776482582
 shadow = false
 
 [idle]
@@ -53,7 +54,7 @@ behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
 address = "Moscow, Russia"
 
 [lockscreen_widgets]
-enabled = false
+enabled = true
 schema_version = 2
 widget_order = [ "lockscreen-login-box@eDP-1" ]
 
@@ -63,10 +64,10 @@ widget_order = [ "lockscreen-login-box@eDP-1" ]
     visible = true
 
     [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
-    box_height = 196.0
-    box_width = 810.0
+    box_height = 70.0
+    box_width = 400.0
     cx = 768.0
-    cy = 778.0
+    cy = 498.0
     output = "eDP-1"
     placement_height = 960.0
     placement_width = 1536.0
@@ -80,11 +81,12 @@ widget_order = [ "lockscreen-login-box@eDP-1" ]
         center_password_text = false
         input_opacity = 1.0
         input_radius = 6.0
-        layout = "regular"
+        layout = "compact"
         show_caps_lock = true
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
+        show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
         show_weather = true
@@ -115,14 +117,7 @@ port = "9093"
 video_source = "focused"
 
 [plugins]
-enabled = [
-    "fel/ocr",
-    "noctalia/screen_recorder",
-    "blackbartblues/audio-switcher",
-    "aristides/udiskie",
-    "inndie/nape_pro_status",
-    "mdj2812/mihomo-control"
-]
+enabled = [ "fel/ocr", "noctalia/screen_recorder", "aristides/udiskie", "inndie/nape_pro_status", "mdj2812/mihomo-control" ]
 
     [[plugins.source]]
     kind = "git"
@@ -135,6 +130,7 @@ enabled = [
     name = "community"
 
 [shell]
+avatar_path = "/home/ksergey/turboq.jpg"
 date_format = "%A, %F"
 font_family = "Nimbus Sans"
 panel_anchor_bar = "default"
@@ -146,6 +142,7 @@ panel_anchor_bar = "default"
     layout = "simple"
 
     [shell.panel]
+    control_center_placement = "floating"
     polkit_placement = "attached"
     shadow = false
 
@@ -153,10 +150,10 @@ panel_anchor_bar = "default"
 enabled = false
 
 [theme]
-builtin = "Catppuccin"
-community_palette = "Paradise"
+builtin = "Tokyo-Night"
+community_palette = "Kanagawa Paper"
 mode = "dark"
-source = "builtin"
+source = "community"
 wallpaper_scheme = "m3-content"
 
     [theme.templates]
@@ -167,13 +164,13 @@ wallpaper_scheme = "m3-content"
 directory = "/home/ksergey/Pictures/Wallpapers"
 
     [wallpaper.default]
-    path = "/home/ksergey/Pictures/Wallpapers/wallhaven-q66mqq.jpg"
+    path = "/home/ksergey/Pictures/Wallpapers/typography-quote-motivational-wallpaper-bb867c8d5381ef69b5545b198d5c5c60.jpg"
 
     [wallpaper.last]
-    path = "/home/ksergey/Pictures/Wallpapers/wallhaven-q66mqq.jpg"
+    path = "/home/ksergey/Pictures/Wallpapers/typography-quote-motivational-wallpaper-bb867c8d5381ef69b5545b198d5c5c60.jpg"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/ksergey/Pictures/Wallpapers/wallhaven-q66mqq.jpg"
+    path = "/home/ksergey/Pictures/Wallpapers/typography-quote-motivational-wallpaper-bb867c8d5381ef69b5545b198d5c5c60.jpg"
 
     [[wallpaper.favorite]]
     path = "/home/ksergey/Pictures/Wallpapers/artwork-digital-art-landscape-river-wallpaper-34bcf418eda962a9c4e374a9392182dd.jpg"
@@ -191,6 +188,7 @@ show_label = false
 
 [widget.clock]
 color = "secondary"
+tooltip_format = "{:%F}"
 
 [widget.launcher]
 enabled = false
@@ -206,6 +204,9 @@ type = "noctalia/screen_recorder:recorder"
 
 [widget.status]
 type = "aristides/udiskie:status"
+
+[widget.volume]
+show_label = false
 
 [widget.widget]
 type = "blackbartblues/audio-switcher:widget"
