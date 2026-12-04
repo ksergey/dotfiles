@@ -1,18 +1,18 @@
-# Форматирование флешки в Linux
+# Formatting a USB drive in Linux
 
-> ⚠️ Все данные на флешке будут **удалены**. Всегда сначала проверяй имя устройства.
+> ⚠️ All data on the drive will be **erased**. Always double-check the device name first.
 
-Дальше `sdX` — это флешка (например, `sda`), `sdX1` — её раздел.
+Below, `sdX` is the USB drive (e.g. `sda`) and `sdX1` is its partition.
 
-## 1. Найти флешку
+## 1. Find the drive
 
 ```bash
 lsblk -o NAME,SIZE,MODEL,TRAN,MOUNTPOINT
 ```
 
-У флешки в колонке `TRAN` будет `usb`, а размер совпадёт с её объёмом. Системные диски (`nvme0n1` и т. п.) не трогаем.
+The USB drive shows `usb` in the `TRAN` column and its size matches the stick. Never touch system disks (`nvme0n1`, etc.).
 
-## 2. Установить утилиты (если нет)
+## 2. Install the tools (if missing)
 
 ```bash
 sudo apt install exfatprogs      # Debian/Ubuntu/Mint
@@ -20,70 +20,70 @@ sudo dnf install exfatprogs      # Fedora
 sudo pacman -S exfatprogs        # Arch
 ```
 
-## 3. Размонтировать
+## 3. Unmount
 
 ```bash
 sudo umount /dev/sdX1
 ```
 
-## 4. Стереть сигнатуры и создать таблицу разделов
+## 4. Wipe signatures and create a partition table
 
-MBR (`msdos`) лучше читается разными устройствами (магнитолы, ТВ, приставки), чем GPT.
+MBR (`msdos`) is read by more devices (car stereos, TVs, set-top boxes) than GPT.
 
 ```bash
 sudo wipefs -a /dev/sdX
 sudo parted /dev/sdX --script mklabel msdos mkpart primary ntfs 1MiB 100%
 ```
 
-> `ntfs` здесь только задаёт тип раздела 0x07 (его используют NTFS и exFAT). Файловая система создаётся на следующем шаге.
+> `ntfs` here only sets partition type 0x07 (used by both NTFS and exFAT). The actual filesystem is created in the next steps.
 
-Если `sdX1` не появился:
+If `sdX1` doesn't show up:
 
 ```bash
 sudo partprobe /dev/sdX
 ```
 
-## 5. Стереть сигнатуры внутри раздела
+## 5. Wipe signatures inside the partition
 
-Новый раздел создаётся с того же места, поэтому старая файловая система может «проявиться» заново. Без этого шага `mkfs.exfat` ругается: `Device has existing signatures. Refusing to overwrite; use -F to force.`
+The new partition starts at the same offset, so the old filesystem can "reappear". Without this step `mkfs.exfat` complains: `Device has existing signatures. Refusing to overwrite; use -F to force.`
 
 ```bash
 sudo wipefs -a /dev/sdX1
 ```
 
-## 6. Создать файловую систему
+## 6. Create the filesystem
 
 ```bash
-sudo mkfs.exfat -L МЕТКА /dev/sdX1            # exFAT
-sudo mkfs.vfat -F 32 -n МЕТКА /dev/sdX1       # FAT32 (файлы до 4 ГБ)
-sudo mkfs.ext4 -L МЕТКА /dev/sdX1             # ext4 (только Linux)
-sudo mkfs.ntfs -f -L МЕТКА /dev/sdX1          # NTFS (нужен пакет ntfs-3g)
+sudo mkfs.exfat -L LABEL /dev/sdX1            # exFAT
+sudo mkfs.vfat -F 32 -n LABEL /dev/sdX1       # FAT32 (files up to 4 GB)
+sudo mkfs.ext4 -L LABEL /dev/sdX1             # ext4 (Linux only)
+sudo mkfs.ntfs -f -L LABEL /dev/sdX1          # NTFS (needs the ntfs-3g package)
 ```
 
-Форсировать, не стирая сигнатуры заранее (exFAT): добавить `-F`:
+To force exFAT without wiping signatures first, add `-F`:
 
 ```bash
-sudo mkfs.exfat -F -L МЕТКА /dev/sdX1
+sudo mkfs.exfat -F -L LABEL /dev/sdX1
 ```
 
-## 7. Проверить
+## 7. Verify
 
 ```bash
 sudo blkid /dev/sdX1
 lsblk -f /dev/sdX
 ```
 
-Если `LABEL`/`UUID` пустые, это может быть кэш udev: `sudo partprobe /dev/sdX` или переподключить флешку.
+If `LABEL`/`UUID` are empty, it's probably stale udev data: run `sudo partprobe /dev/sdX` or replug the drive.
 
-## 8. Корректно извлечь
+## 8. Eject safely
 
 ```bash
 sync
 sudo eject /dev/sdX
 ```
 
-## Заметки
+## Notes
 
-- **Что выбрать:** exFAT — для обмена между Linux/Windows/macOS и больших файлов; FAT32 — максимальная совместимость с техникой (магнитолы, ТВ), но файл ≤ 4 ГБ; ext4 — только для Linux.
-- **Совместимость с техникой:** флешки очень большого объёма (100+ ГБ) иногда не читаются, помогает накопитель поменьше или FAT32.
-- **Быстрая очистка всего устройства** (если нужно стереть всё без следов): `sudo wipefs -a /dev/sdX`; полная перезапись нулями: `sudo dd if=/dev/zero of=/dev/sdX bs=4M status=progress` (долго).
+- **Which filesystem:** exFAT for sharing between Linux/Windows/macOS and large files; FAT32 for maximum compatibility with hardware (car stereos, TVs) but files ≤ 4 GB; ext4 for Linux only.
+- **Hardware compatibility:** very large drives (100+ GB) are sometimes not recognized; a smaller drive or FAT32 often helps.
+- **Wipe the whole device:** `sudo wipefs -a /dev/sdX` removes signatures; full overwrite with zeros: `sudo dd if=/dev/zero of=/dev/sdX bs=4M status=progress` (slow).
