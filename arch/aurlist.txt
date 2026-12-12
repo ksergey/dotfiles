@@ -8,9 +8,6 @@ etcher-bin
 gnu-netcat
 mihomo
 mpv-thumbfast-git
-nordic-bluish-accent-theme
-nordic-darker-theme
-nordic-theme
 orca-slicer-bin
 otf-nordwand-mono
 pine64-rkdeveloptool-git

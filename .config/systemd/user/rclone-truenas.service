@@ -1,0 +1,15 @@
+[Unit]
+Description=Mount TrueNAS MainPool via rclone
+After=network-online.target
+
+[Service]
+Type=notify
+ExecStart=/usr/bin/rclone mount truenas:/mnt/MainPool %h/mnt/truenas \
+    --config %h/.config/rclone/rclone.conf \
+    --vfs-cache-mode writes
+ExecStop=/bin/fusermount -u %h/truenas-mainpool
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target

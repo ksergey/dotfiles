@@ -33,6 +33,7 @@ ENTRIES=(
   "${HOME}/.config/xdg-desktop-portal/mango-portals.conf"
   "${HOME}/.config/mango"
   "${HOME}/.config/noctalia"
+  "${HOME}/.config/systemd/user/rclone-truenas.service"
   "/etc/iwd/main.conf"
   "/etc/sysctl.d/99_default_ttl.conf"
   "/etc/udev/rules.d/"

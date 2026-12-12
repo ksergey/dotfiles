@@ -136,6 +136,7 @@ qmk
 qt5-wayland
 qt5ct
 qt6ct
+rclone
 resvg
 ripgrep
 rocm-smi-lib

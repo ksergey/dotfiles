@@ -12,7 +12,7 @@ margin_ends = 0
 padding = 8
 radius = 0
 shadow = false
-start = [ "recorder", "ocr", "clipboard", "workspaces" ]
+start = [ "recorder", "ocr", "clipboard", "workspaces", "status_2" ]
 thickness = 24
 widget_spacing = 4
 
@@ -117,7 +117,14 @@ port = "9093"
 video_source = "focused"
 
 [plugins]
-enabled = [ "fel/ocr", "noctalia/screen_recorder", "aristides/udiskie", "inndie/nape_pro_status", "mdj2812/mihomo-control" ]
+enabled = [
+    "fel/ocr",
+    "noctalia/screen_recorder",
+    "aristides/udiskie",
+    "inndie/nape_pro_status",
+    "mdj2812/mihomo-control",
+    "nilsonlinux/link-ip-monitor"
+]
 
     [[plugins.source]]
     kind = "git"
@@ -143,6 +150,8 @@ panel_anchor_bar = "default"
 
     [shell.panel]
     control_center_placement = "floating"
+    control_center_position = "top_center"
+    open_near_click_control_center = true
     polkit_placement = "attached"
     shadow = false
 
@@ -150,27 +159,27 @@ panel_anchor_bar = "default"
 enabled = false
 
 [theme]
-builtin = "Tokyo-Night"
-community_palette = "Kanagawa Paper"
+builtin = "Ayu"
+community_palette = "Paradise"
 mode = "dark"
 source = "community"
 wallpaper_scheme = "m3-content"
 
     [theme.templates]
     builtin_ids = [ "cava", "foot", "gtk3", "gtk4", "mango" ]
-    community_ids = [ "pywalfox-beta4", "yazi" ]
+    community_ids = [ "pywalfox", "yazi" ]
 
 [wallpaper]
 directory = "/home/ksergey/Pictures/Wallpapers"
 
     [wallpaper.default]
-    path = "/home/ksergey/Pictures/Wallpapers/typography-quote-motivational-wallpaper-bb867c8d5381ef69b5545b198d5c5c60.jpg"
+    path = "/home/ksergey/Pictures/Wallpapers/interestellar-1920x1080-v0-zpcyu7h4zc3h1.webp"
 
     [wallpaper.last]
-    path = "/home/ksergey/Pictures/Wallpapers/typography-quote-motivational-wallpaper-bb867c8d5381ef69b5545b198d5c5c60.jpg"
+    path = "/home/ksergey/Pictures/Wallpapers/interestellar-1920x1080-v0-zpcyu7h4zc3h1.webp"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/ksergey/Pictures/Wallpapers/typography-quote-motivational-wallpaper-bb867c8d5381ef69b5545b198d5c5c60.jpg"
+    path = "/home/ksergey/Pictures/Wallpapers/interestellar-1920x1080-v0-zpcyu7h4zc3h1.webp"
 
     [[wallpaper.favorite]]
     path = "/home/ksergey/Pictures/Wallpapers/artwork-digital-art-landscape-river-wallpaper-34bcf418eda962a9c4e374a9392182dd.jpg"
@@ -204,6 +213,9 @@ type = "noctalia/screen_recorder:recorder"
 
 [widget.status]
 type = "aristides/udiskie:status"
+
+[widget.status_2]
+type = "nilsonlinux/link-ip-monitor:status"
 
 [widget.volume]
 show_label = false
