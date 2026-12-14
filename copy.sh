@@ -22,7 +22,7 @@ ENTRIES=(
   "${HOME}/.config/fish/config.fish"
   "${HOME}/.local/share/applications/Heroes3HotA-launcher.desktop"
   "${HOME}/.local/share/applications/Heroes3HotA.desktop"
-  "${HOME}/.local/share/applications/OrcaSlicer.desktop"
+  "${HOME}/.local/share/applications/icons"
   "${HOME}/.local/scripts"
   "${HOME}/.config/nvim"
   "${HOME}/.config/vim/vimrc"

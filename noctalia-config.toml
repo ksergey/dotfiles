@@ -159,10 +159,10 @@ panel_anchor_bar = "default"
 enabled = false
 
 [theme]
-builtin = "Ayu"
-community_palette = "Paradise"
+builtin = "Rosé Pine"
+community_palette = "Zenbones"
 mode = "dark"
-source = "community"
+source = "builtin"
 wallpaper_scheme = "m3-content"
 
     [theme.templates]

@@ -1,8 +1,8 @@
 [Desktop Entry]
 Type=Application
 Name=Heroes 3
-Path=/home/ksergey/Games/umu/Heroes3_HotA/drive_c/Games/Heroes3_HotA
-Exec=env UMU_RUNTIME_UPDATE=0 umu-run "/home/ksergey/Games/umu/Heroes3_HotA/drive_c/Games/Heroes3_HotA/h3hota HD.exe"
+Path=/home/ksergey/Games/Heroes3_HotA/drive_c/Games/Heroes3_HotA
+Exec=env UMU_RUNTIME_UPDATE=0 WINEPREFIX=~/Games/Heroes3_HotA GAMEID=umu-0 umu-run "/home/ksergey/Games/Heroes3_HotA/drive_c/Games/Heroes3_HotA/h3hota HD.exe"
 StartupNotify=true
-Icon=/home/ksergey/Games/umu/Heroes3_HotA/drive_c/Games/Heroes3_HotA/icon.png
+Icon=/home/ksergey/.local/share/applications/icons/hota.png
 Categories=Game
