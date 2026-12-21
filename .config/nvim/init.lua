@@ -27,3 +27,4 @@ require("lazy").setup({
 })
 
 vim.cmd.colorscheme("soviet-dark")
+-- vim.cmd.colorscheme("nordic")

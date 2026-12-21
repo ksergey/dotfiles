@@ -7,7 +7,7 @@ Type=notify
 ExecStart=/usr/bin/rclone mount truenas:/mnt/MainPool %h/mnt/truenas \
     --config %h/.config/rclone/rclone.conf \
     --vfs-cache-mode writes
-ExecStop=/bin/fusermount -u %h/truenas-mainpool
+ExecStop=/bin/fusermount -u %h/mnt/truenas
 Restart=on-failure
 RestartSec=10
 

@@ -2,19 +2,45 @@
 colorize_icons = true
 
 [bar.default]
-capsule_thickness = 0.9999999813735485
+background_opacity = 0.6999999843537807
+capsule_radius = 8
+capsule_thickness = 0.7999999858438969
 center = [ "audio_visualizer" ]
+concave_edge_corners = false
 contact_shadow = false
-end = [ "bar", "widget_2", "status", "widget", "bluetooth", "network", "battery", "volume", "clock" ]
+end = [ "status", "volume", "bluetooth", "group:g1", "battery", "clock" ]
 font_weight = 400
-hover_highlight = false
 margin_ends = 0
 padding = 8
 radius = 0
+radius_bottom_left = 16
+radius_bottom_right = 16
 shadow = false
-start = [ "recorder", "ocr", "clipboard", "workspaces", "status_2" ]
-thickness = 24
+start = [ "group:g2", "workspaces" ]
+thickness = 32
 widget_spacing = 4
+
+    [[bar.default.capsule_group]]
+    accordion = false
+    accordion_direction = "end"
+    border_width = 1.0
+    enabled = true
+    fill = "surface_container"
+    id = "g1"
+    members = [ "widget_2", "status_2", "network" ]
+    opacity = 1.0
+    padding = 6.0
+
+    [[bar.default.capsule_group]]
+    accordion = false
+    accordion_direction = "end"
+    border_width = 1.0
+    enabled = true
+    fill = "surface_container"
+    id = "g2"
+    members = [ "ocr", "clipboard" ]
+    opacity = 1.0
+    padding = 6.0
 
 [desktop_widgets]
 enabled = false
@@ -110,6 +136,10 @@ languages = "eng+rus"
 [plugin_settings."inndie/nape_pro_status"]
 device_match = "Keychron Nape Pro Mouse"
 
+[plugin_settings."kenn/keybind-cheatsheet"]
+compositor = "mango"
+show_actions = true
+
 [plugin_settings."mdj2812/mihomo-control"]
 port = "9093"
 
@@ -117,14 +147,7 @@ port = "9093"
 video_source = "focused"
 
 [plugins]
-enabled = [
-    "fel/ocr",
-    "noctalia/screen_recorder",
-    "aristides/udiskie",
-    "inndie/nape_pro_status",
-    "mdj2812/mihomo-control",
-    "nilsonlinux/link-ip-monitor"
-]
+enabled = [ "fel/ocr", "aristides/udiskie", "inndie/nape_pro_status", "mdj2812/mihomo-control", "nilsonlinux/link-ip-monitor" ]
 
     [[plugins.source]]
     kind = "git"
@@ -142,6 +165,9 @@ date_format = "%A, %F"
 font_family = "Nimbus Sans"
 panel_anchor_bar = "default"
 
+    [shell.greeter_sync]
+    auto_sync = true
+
     [shell.launcher]
     categories = false
     compact = true
@@ -150,20 +176,24 @@ panel_anchor_bar = "default"
 
     [shell.panel]
     control_center_placement = "floating"
-    control_center_position = "top_center"
+    control_center_position = "center"
     open_near_click_control_center = true
     polkit_placement = "attached"
+    session_placement = "floating"
+    session_position = "center"
     shadow = false
+    wallpaper_placement = "floating"
+    wallpaper_position = "center"
 
 [system.monitor]
 enabled = false
 
 [theme]
-builtin = "Rosé Pine"
-community_palette = "Zenbones"
+builtin = "Tokyo-Night"
+community_palette = "Tomorrow"
 mode = "dark"
-source = "builtin"
-wallpaper_scheme = "m3-content"
+source = "community"
+wallpaper_scheme = "m3-tonal-spot"
 
     [theme.templates]
     builtin_ids = [ "cava", "foot", "gtk3", "gtk4", "mango" ]
@@ -171,32 +201,25 @@ wallpaper_scheme = "m3-content"
 
 [wallpaper]
 directory = "/home/ksergey/Pictures/Wallpapers"
+favorite = []
 
     [wallpaper.default]
-    path = "/home/ksergey/Pictures/Wallpapers/interestellar-1920x1080-v0-zpcyu7h4zc3h1.webp"
+    path = "/home/ksergey/Pictures/Wallpapers/5dzeeu46008i1.png"
 
     [wallpaper.last]
-    path = "/home/ksergey/Pictures/Wallpapers/interestellar-1920x1080-v0-zpcyu7h4zc3h1.webp"
+    path = "/home/ksergey/Pictures/Wallpapers/5dzeeu46008i1.png"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/ksergey/Pictures/Wallpapers/interestellar-1920x1080-v0-zpcyu7h4zc3h1.webp"
-
-    [[wallpaper.favorite]]
-    path = "/home/ksergey/Pictures/Wallpapers/artwork-digital-art-landscape-river-wallpaper-34bcf418eda962a9c4e374a9392182dd.jpg"
+    path = "/home/ksergey/Pictures/Wallpapers/5dzeeu46008i1.png"
 
 [widget.audio_visualizer]
 color_2 = "error"
 width = 128
 
-[widget.bar]
-enabled = false
-type = "inndie/nape_pro_status:bar"
-
 [widget.battery]
 show_label = false
 
 [widget.clock]
-color = "secondary"
 tooltip_format = "{:%F}"
 
 [widget.launcher]
@@ -208,9 +231,6 @@ show_label = false
 [widget.ocr]
 type = "fel/ocr:ocr"
 
-[widget.recorder]
-type = "noctalia/screen_recorder:recorder"
-
 [widget.status]
 type = "aristides/udiskie:status"
 
@@ -220,10 +240,8 @@ type = "nilsonlinux/link-ip-monitor:status"
 [widget.volume]
 show_label = false
 
-[widget.widget]
-type = "blackbartblues/audio-switcher:widget"
-
 [widget.widget_2]
+icon_color_mode = "custom"
 label_content = "connections"
 type = "mdj2812/mihomo-control:widget"
 

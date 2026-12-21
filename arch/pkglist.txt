@@ -86,7 +86,6 @@ libva-utils
 linux
 linux-firmware
 linux-headers
-ly
 man-db
 man-pages
 mangowm
@@ -104,6 +103,7 @@ ninja
 nmap
 nnn
 noctalia
+noctalia-greeter
 nvtop
 nwg-look
 opencode
