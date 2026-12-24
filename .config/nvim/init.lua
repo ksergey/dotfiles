@@ -21,10 +21,9 @@ require("lazy").setup({
     require("plugins.fzf"),
     require("plugins.tree"),
     require("plugins.neogen"),
-    require("plugins.colorscheme_nordic"),
-    require("plugins.colorscheme_catppuccin"),
+    require("plugins.colorscheme_kanagawa"),
     require("plugins.colorscheme_luna"),
 })
 
-vim.cmd.colorscheme("catppuccin-mocha")
+vim.cmd.colorscheme("kanagawa-wave")
 -- vim.cmd.colorscheme("nordic")

@@ -186,10 +186,10 @@ panel_anchor_bar = "default"
 enabled = false
 
 [theme]
-builtin = "Catppuccin"
+builtin = "Tokyo-Night"
 community_palette = "Kanagawa Paper"
 mode = "dark"
-source = "builtin"
+source = "community"
 wallpaper_scheme = "m3-monochrome"
 
     [theme.templates]
