@@ -86,6 +86,7 @@ libva-utils
 linux
 linux-firmware
 linux-headers
+luciole
 man-db
 man-pages
 mangowm
@@ -113,6 +114,7 @@ openttd-opengfx
 openttd-opensfx
 orchis-theme
 otf-font-awesome
+papirus-icon-theme
 parallel
 perf
 perl-image-exiftool
@@ -159,10 +161,6 @@ tcpdump
 tesseract
 tesseract-data-eng
 tesseract-data-rus
-thunar
-thunar-archive-plugin
-thunar-media-tags-plugin
-thunar-volman
 tmux
 traceroute
 tree
@@ -192,6 +190,7 @@ wpa_supplicant
 xdg-desktop-portal
 xdg-desktop-portal-gtk
 xdg-desktop-portal-wlr
+xdg-terminal-exec
 xwayland-satellite
 yazi
 yt-dlp

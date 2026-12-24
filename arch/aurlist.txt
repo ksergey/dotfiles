@@ -11,6 +11,7 @@ mpv-thumbfast-git
 open-video-enhancer-bin
 orca-slicer-bin
 otf-nordwand-mono
+papirus-folders
 pine64-rkdeveloptool-git
 python-pyamlboot-git
 ttf-harmonyos-sans

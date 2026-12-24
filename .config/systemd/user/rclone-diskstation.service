@@ -1,0 +1,15 @@
+[Unit]
+Description=Mount Diskstation via rclone
+After=network-online.target
+
+[Service]
+Type=notify
+ExecStart=/usr/bin/rclone mount diskstation: %h/mnt/diskstation \
+    --config %h/.config/rclone/rclone.conf \
+    --vfs-cache-mode writes
+ExecStop=/bin/fusermount -u %h/mnt/diskstation
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target

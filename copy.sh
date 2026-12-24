@@ -34,6 +34,8 @@ ENTRIES=(
   "${HOME}/.config/mango"
   "${HOME}/.config/noctalia"
   "${HOME}/.config/systemd/user/rclone-truenas.service"
+  "${HOME}/.config/systemd/user/rclone-diskstation.service"
+  "${HOME}/.config/.local/*-setup.sh"
   "/etc/iwd/main.conf"
   "/etc/sysctl.d/99_default_ttl.conf"
   "/etc/udev/rules.d/"

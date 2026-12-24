@@ -11,10 +11,7 @@ contact_shadow = false
 end = [ "status", "volume", "bluetooth", "group:g1", "battery", "clock" ]
 font_weight = 400
 margin_ends = 0
-padding = 8
 radius = 0
-radius_bottom_left = 16
-radius_bottom_right = 16
 shadow = false
 start = [ "group:g2", "workspaces" ]
 thickness = 32
@@ -189,15 +186,15 @@ panel_anchor_bar = "default"
 enabled = false
 
 [theme]
-builtin = "Tokyo-Night"
-community_palette = "Tomorrow"
+builtin = "Catppuccin"
+community_palette = "Kanagawa Paper"
 mode = "dark"
-source = "community"
-wallpaper_scheme = "m3-tonal-spot"
+source = "builtin"
+wallpaper_scheme = "m3-monochrome"
 
     [theme.templates]
-    builtin_ids = [ "cava", "foot", "gtk3", "gtk4", "mango" ]
-    community_ids = [ "pywalfox", "yazi" ]
+    builtin_ids = []
+    community_ids = [ "pywalfox" ]
 
 [wallpaper]
 directory = "/home/ksergey/Pictures/Wallpapers"

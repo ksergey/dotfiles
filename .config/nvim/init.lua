@@ -22,9 +22,9 @@ require("lazy").setup({
     require("plugins.tree"),
     require("plugins.neogen"),
     require("plugins.colorscheme_nordic"),
+    require("plugins.colorscheme_catppuccin"),
     require("plugins.colorscheme_luna"),
-    require("plugins.colorscheme_soviet"),
 })
 
-vim.cmd.colorscheme("soviet-dark")
+vim.cmd.colorscheme("catppuccin-mocha")
 -- vim.cmd.colorscheme("nordic")
